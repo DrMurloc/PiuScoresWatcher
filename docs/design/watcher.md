@@ -97,7 +97,8 @@ leaderboards — rise.md §1), so the screen is what gets read. Two ways to see 
 - **D20. Chart type comes from colour, level from digits.** The DANCE GRADE badge is red for 5K SINGLE and blue
   for 6K DOUBLE (the game's caption for the half-double); the stepball is red SINGLE or green DOUBLE. A screen
   with no badge is a Challenge aggregate and not a play. The grade is not read: a grey sticker (no saturated
-  bright pixels) is the broken marker, and the grade for the toast follows from the score.
+  bright pixels, and no blue left in its corner, D91) is the broken marker, and the grade for the toast follows from
+  the score.
 - **D21. The checksum is exact on the score and a hundredth loose on accuracy.** The score recomputes in
   integers from the five counts and max combo; the accuracy the screen shows must land within 0.01 of the one
   the judgments make, because the game truncates a floating-point value and prints 96.83 for an exact 96.84.
@@ -150,7 +151,8 @@ leaderboards — rise.md §1), so the screen is what gets read. Two ways to see 
   2026-09-24).
 - **D24. WorldMax is skipped, and no station has a stage-break result screen.** WorldMax ends on a mission
   summary without the five counts, so it cannot be posted and never detects; a broken run in the Arcade Station
-  never reaches a result, and in Warm Up the grey grade is the whole story. `isBroken` is the grey sticker.
+  never reaches a result, and in Warm Up the grey grade is the whole story. `isBroken` is the grey sticker,
+  corner included (D91).
 
 - **D33 (owner, 2026-09-23). One pull request for the MVP.** Everything through `v0.1.0` lands on #8 and the
   owner tests it once, installed, at the end (§6) — not a PR or a loop per piece. Dependabot follows suit: one
@@ -536,6 +538,13 @@ sure that bulk upload supports F12 image saves then"; the lines approved as writ
   in the window or a screenshot still end a run that never began. Under the steps: "In full screen, press F12 on each
   chart, then wait for the sound", F12 drawn as a key cap. "It stops by itself when a song starts or RISE closes" stays:
   in full screen the song's result, F12'd, is where it stops. New copy since the mocks (D36).
+- **D91 (owner's go, 2026-12-25). A grey F with its blue corner is a pass.** RISE's F is grey art, so D20's grey sticker
+  called every passing F broken: PIU Scores held no passing play under 550,000 from the watcher, and Limbo Day, where
+  the lowest pass wins, dropped them. A break takes every colour out of the sticker, the pale blue of its peeled corner
+  included; the passing fixtures, AA to SSS, keep the corner, and so does a passing F. So a sticker is broken when it carries neither: under a tenth of its
+  bright pixels saturated, and under 0.02 of them in the corner's blue. A player's passing F (549,064) measures 0.08,
+  and the broken fixtures at most 0.0001. That screen, a shrunk one, was read once and not kept; the suite paints its
+  blue onto the owner's broken F until a full-size one is a fixture (§9).
 
 ## 3. The pipeline
 
@@ -675,6 +684,10 @@ beside the tokens. Owner's copy. The v2 plays write exists already (rise.md D14)
   Deck. Park until a Deck player asks; Avalonia is the route (D7).
 - **The name.** "PIU Scores Watcher" is a placeholder; the owner names it before v0.1.0 (the icon is settled,
   D34).
+- **A passing F at full size.** D91 was measured on a shrunk screenshot from a player and on the game's art; the
+  fixture set has no passing grade under AA. A full-size F12 of a passing F, with the player's ok, belongs in it.
+- **Where RISE's D starts.** That player's 549,064 printed an F, and the ladder copied from PIU Scores starts D at
+  500,000, so the notification calls it a D. The floor is PIU Scores' to correct first; the watcher then copies it.
 - **Steam's "uncompressed copy" folder.** Steam can save a lossless PNG beside the JPEG; worth watching both?
 - **From the bug check (2026-09-24), waiting on the test loop:**
   - *A score over more notes than were judged.* `20260922192124` looks like a finished Aragami S19, not a score
