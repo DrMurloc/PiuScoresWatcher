@@ -69,6 +69,8 @@ SSS to AA are measured; A and below are placeholders that PIU Scores corrects fr
 
 In Warm Up, if the gauge empties even once the grade turns grey and the run counts as broken (no EXP). The watcher posts `isBroken: true` — the grey sticker is the only broken marker there is, since the Arcade Station ends the song at HP 0 and shows no result at all. A tanked run goes grey at every grade: the owner's A, B, C and F are all grey.
 
+**A passing F is grey too**, because that is how RISE draws the letter. Its peeled corner tells the two apart: pale blue on a pass, grey on a broken run. The watcher calls a sticker broken only when the corner has lost its blue as well (design D91).
+
 ## Note counts
 
 RISE-mode judgment totals do **not** equal the arcade note counts — the game re-cut hold sections and judges hold heads — so each RISE chart's note count is learned from captures on the site (`ChartMix.NoteCount`). The watcher does nothing special: it posts the five counts, and the sum is the note count.

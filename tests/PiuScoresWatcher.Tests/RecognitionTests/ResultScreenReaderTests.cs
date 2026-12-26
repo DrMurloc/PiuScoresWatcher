@@ -66,6 +66,24 @@ public sealed class ResultScreenReaderTests
         Assert.True(verdict.Reconciles, verdict.Problem);
     }
 
+    /// <summary>
+    ///     RISE's F is grey even when it passed (D91): what a break takes from it is the blue of its peeled corner. The
+    ///     broken F with that corner painted back, in the blue a player's passing F showed.
+    /// </summary>
+    [Fact]
+    public void AGreyFWithItsBlueCornerIsAPass()
+    {
+        const string brokenF = "20260922190818";
+        var corner = FractionRect.At1080p(435, 440, 465, 470);
+
+        var broken = _reader.Read(FixtureScreens.Load(brokenF), ResultLayout.DanceGrade);
+        var passing = _reader.Read(FixtureScreens.Painted(FixtureScreens.Load(brokenF), corner, 170, 185, 205), ResultLayout.DanceGrade);
+
+        Assert.True(broken.IsBroken);
+        Assert.Equal(ReadingStatus.Complete, passing.Status);
+        Assert.False(passing.IsBroken);
+    }
+
     [Theory]
     [MemberData(nameof(Unsettled))]
     public void AFrameCaughtWhileTheScoreStillCountsReadsButDoesNotReconcile(string name)
