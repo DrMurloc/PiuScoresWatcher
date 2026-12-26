@@ -543,8 +543,8 @@ sure that bulk upload supports F12 image saves then"; the lines approved as writ
   the lowest pass wins, dropped them. A break takes every colour out of the sticker, the pale blue of its peeled corner
   included; the passing fixtures, AA to SSS, keep the corner, and so does a passing F. So a sticker is broken when it carries neither: under a tenth of its
   bright pixels saturated, and under 0.02 of them in the corner's blue. A player's passing F (549,064) measures 0.08,
-  and the broken fixtures at most 0.0001. That screen, a shrunk one, was read once and not kept; the suite paints its
-  blue onto the owner's broken F until a full-size one is a fixture (§9).
+  and the broken fixtures at most 0.0001. That screen, a shrunk one, was read once and not kept, and no full-size one
+  is coming (owner, 2026-12-25), so the suite paints its blue onto the owner's broken F.
 
 ## 3. The pipeline
 
@@ -684,9 +684,7 @@ beside the tokens. Owner's copy. The v2 plays write exists already (rise.md D14)
   Deck. Park until a Deck player asks; Avalonia is the route (D7).
 - **The name.** "PIU Scores Watcher" is a placeholder; the owner names it before v0.1.0 (the icon is settled,
   D34).
-- **A passing F at full size.** D91 was measured on a shrunk screenshot from a player and on the game's art; the
-  fixture set has no passing grade under AA. A full-size F12 of a passing F, with the player's ok, belongs in it.
-- **Where RISE's D starts.** That player's 549,064 printed an F, and the ladder copied from PIU Scores starts D at
+- **Where RISE's D starts.** A player's 549,064 printed an F (D91), and the ladder copied from PIU Scores starts D at
   500,000, so the notification calls it a D. The floor is PIU Scores' to correct first; the watcher then copies it.
 - **Steam's "uncompressed copy" folder.** Steam can save a lossless PNG beside the JPEG; worth watching both?
 - **From the bug check (2026-09-24), waiting on the test loop:**
