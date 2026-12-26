@@ -53,6 +53,9 @@ public sealed class ResultScreenReader
     /// <summary>A coloured grade sticker keeps far more of its bright pixels saturated than this; a grey one keeps none.</summary>
     private const double GreySticker = 0.1;
 
+    /// <summary>A passing F has 0.08 of its bright pixels in its corner's blue; a broken fixture has 0.0001 at most (D91).</summary>
+    private const double BlueCorner = 0.02;
+
     private readonly TemplateSet _templates;
 
     public ResultScreenReader()
@@ -106,11 +109,17 @@ public sealed class ResultScreenReader
                 layout, mix, chartType, level.Value, null, values[5].Value, score.Value, accuracy.Digits, false, title, lowest);
         }
 
-        var broken = spec.Sticker is { } sticker
-                     && Colors.SaturatedShareOfBright(image, sticker.On(image)) < GreySticker;
+        var broken = spec.Sticker is { } sticker && IsBroken(image, sticker.On(image));
 
         return new ResultScreenReading(ReadingStatus.Complete, null, layout, mix, chartType, level.Value, judgments,
             values[5].Value, score.Value, accuracy.Digits, broken, title, lowest);
+    }
+
+    /// <summary>A break takes every colour out of the sticker. Grey alone isn't enough: RISE's F is grey when it passes, all but its corner (D91).</summary>
+    private static bool IsBroken(ScreenImage image, PixelRect sticker)
+    {
+        var (saturated, corner) = Colors.StickerShares(image, sticker);
+        return saturated < GreySticker && corner < BlueCorner;
     }
 
     /// <summary>The badge's colour says the chart type: red for singles on both layouts, blue for the half-double, green for the Arcade Station's double.</summary>

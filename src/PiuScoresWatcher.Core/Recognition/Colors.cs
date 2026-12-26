@@ -39,6 +39,9 @@ internal readonly record struct ColorClass(double HueLo, double HueHi, double Mi
     /// <summary>A mark's bar unlit: a colourless dark grey, where the row behind it is navy (D84).</summary>
     public static readonly ColorClass BarUnlit = new(0, 360, 0, 0.18, MaxSat: 0.3, MaxVal: 0.45);
 
+    /// <summary>The peeled corner of a grade sticker that passed: a pale blue, on the grey F too (D91).</summary>
+    public static readonly ColorClass StickerCorner = new(190, 240, 0.1, 0.6, MaxSat: 0.4);
+
     public bool Matches(double hue, double sat, double val)
     {
         if (sat < MinSat || val < MinVal || sat > MaxSat || val > MaxVal)
@@ -122,23 +125,29 @@ internal static class Colors
         return saturated == 0 ? (0, 0, 0) : (red / (double)saturated, blue / (double)saturated, green / (double)saturated);
     }
 
-    /// <summary>Of a region's bright pixels, the share that carries colour — a grey grade sticker has none.</summary>
-    public static double SaturatedShareOfBright(ScreenImage image, PixelRect rect)
+    /// <summary>
+    ///     Of a grade sticker's bright pixels, the share that carries colour and the share in the pale blue of its peeled
+    ///     corner. A broken sticker has neither; a passing F has only the corner (D91).
+    /// </summary>
+    public static (double Saturated, double Corner) StickerShares(ScreenImage image, PixelRect rect)
     {
         var bright = 0;
         var saturated = 0;
+        var corner = 0;
         for (var y = rect.Y0; y < rect.Y1; y++)
         for (var x = rect.X0; x < rect.X1; x++)
         {
-            var (_, s, v) = Hsv(image.Red(x, y), image.Green(x, y), image.Blue(x, y));
+            var (h, s, v) = Hsv(image.Red(x, y), image.Green(x, y), image.Blue(x, y));
             if (v <= 0.5)
                 continue;
             bright++;
             if (s > 0.4)
                 saturated++;
+            if (ColorClass.StickerCorner.Matches(h, s, v))
+                corner++;
         }
 
-        return bright == 0 ? 0 : saturated / (double)bright;
+        return bright == 0 ? (0, 0) : (saturated / (double)bright, corner / (double)bright);
     }
 
     /// <summary>

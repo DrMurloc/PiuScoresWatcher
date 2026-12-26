@@ -387,7 +387,10 @@ def main():
         h, s, v = hsv(reg)
         bright = v > 0.5
         sat = float((s[bright] > 0.4).mean()) if bright.any() else 0
-        print(f"{name} broken={exp[12]} saturated_fraction={sat:.3f}")
+        # the peeled corner's pale blue, all the colour a passing F has (watcher.md D91)
+        blue = (h >= 190) & (h <= 240) & (s >= 0.1) & (s <= 0.4) & (v >= 0.6)
+        corner = float(blue[bright].mean()) if bright.any() else 0
+        print(f"{name} broken={exp[12]} saturated_fraction={sat:.3f} corner_fraction={corner:.4f}")
     # badge color
     print("\n=== badge color ===")
     for name, exp in EXPECTED.items():
